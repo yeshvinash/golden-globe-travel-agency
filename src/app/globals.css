@@ -1,26 +1,217 @@
 @import "tailwindcss";
 
+/* =========================
+   🎨 THEME (Design Tokens)
+========================= */
+@theme {
+  /* PRIMARY */
+  --color-primary-100: #FFF4E0;
+  --color-primary-200: #FFE3B3;
+  --color-primary-300: #FFD180;
+  --color-primary-400: #FFC857;
+  --color-primary-500: #F5A623;
+  --color-primary-600: #DA8C1A;
+  --color-primary-700: #B57311;
+  --color-primary-800: #8F5B0A;
+  --color-primary-900: #6A4305;
+
+  /* SECONDARY */
+  --color-secondary-100: #E0F0FF;
+  --color-secondary-200: #B3D8FF;
+  --color-secondary-300: #80BCFF;
+  --color-secondary-400: #0077C8;
+  --color-secondary-500: #004B91;
+  --color-secondary-600: #003366;
+  --color-secondary-700: #002B57;
+  --color-secondary-800: #002248;
+  --color-secondary-900: #001A39;
+
+  /* ACCENT */
+  --color-accent-100: #E6F8FF;
+  --color-accent-200: #C0EDFF;
+  --color-accent-300: #99E2FF;
+  --color-accent-400: #66D1FF;
+  --color-accent-500: #00AEEF;
+  --color-accent-600: #0099D1;
+  --color-accent-700: #0077C8;
+  --color-accent-800: #005BA0;
+  --color-accent-900: #003F78;
+
+  /* TEXT */
+  --color-text-100: #FFFFFF;
+  --color-text-200: #F5F5F5;
+  --color-text-300: #E4E7EB;
+  --color-text-400: #C1C7D0;
+  --color-text-500: #5E6C84;
+  --color-text-600: #42526E;
+  --color-text-700: #344563;
+  --color-text-800: #253858;
+  --color-text-900: #091E42;
+
+  /* STATUS */
+  --color-success-500: #06B849;
+  --color-warning-500: #CF8609;
+  --color-error-500: #E2525A;
+
+  /* FONTS */
+  --font-heading: "Montserrat", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+  --font-display: "Poppins", sans-serif;
+
+  /* SHADOWS */
+  --shadow-soft: 0 4px 8px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 10px 20px rgba(0, 0, 0, 0.1);
+  --shadow-nav: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* =========================
+   🌙 ROOT + DARK MODE
+========================= */
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: var(--color-text-900);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --background: #0a0a0a;
+  --foreground: var(--color-text-100);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =========================
+   🔤 BASE TYPOGRAPHY
+========================= */
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background: var(--background);
+    color: var(--foreground);
+    @apply antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+
+  h1 {
+    @apply text-4xl font-bold;
+  }
+
+  h2 {
+    @apply text-3xl font-semibold;
+  }
+
+  h3 {
+    @apply text-2xl font-semibold;
+  }
+
+  p {
+    @apply text-base leading-relaxed;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* =========================
+   ⚡ UTILITIES (CUSTOM CLASSES)
+========================= */
+
+/* Backgrounds */
+@utility bg-primary {
+  background-color: var(--color-primary-500);
+}
+
+@utility bg-secondary {
+  background-color: var(--color-secondary-500);
+}
+
+@utility bg-accent {
+  background-color: var(--color-accent-500);
+}
+
+/* Text */
+@utility text-primary {
+  color: var(--color-primary-500);
+}
+
+@utility text-secondary {
+  color: var(--color-secondary-500);
+}
+
+@utility text-accent {
+  color: var(--color-accent-500);
+}
+
+/* Status */
+@utility text-success {
+  color: var(--color-success-500);
+}
+
+@utility text-warning {
+  color: var(--color-warning-500);
+}
+
+@utility text-error {
+  color: var(--color-error-500);
+}
+
+/* Shadows */
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility shadow-nav {
+  box-shadow: var(--shadow-nav);
+}
+
+/* =========================
+   📦 CONTAINER (replacement)
+========================= */
+@utility container-custom {
+  margin-inline: auto;
+  padding-inline: 16px;
+  max-width: 1580px;
+}
+
+/* =========================
+   🎞️ ANIMATIONS
+========================= */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@utility animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+@utility animate-accordion-down {
+  animation: accordion-down 0.2s ease-out;
+}
+
+@utility animate-accordion-up {
+  animation: accordion-up 0.2s ease-out;
 }
